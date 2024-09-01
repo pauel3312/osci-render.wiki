@@ -256,6 +256,8 @@ The view menu allows you to use the Legacy [built-in software oscilloscope](#bui
 
 ### Audio
 
+![image](https://github.com/user-attachments/assets/52006424-3b7d-48d2-a6cb-8a6c4ce4666a)
+
 The Audio menu only contains a "Settings" option that opens the Audio/MIDI settings menu
 
 ![image](https://github.com/user-attachments/assets/1e04ffeb-4e1b-4763-bd10-3aaafa87fbdb)
@@ -272,153 +274,53 @@ You can also create a recording for a fixed length of time using the "Timed reco
 
 ## Main interface
 
-![image](https://user-images.githubusercontent.com/38670946/192869604-43bbad2c-8ade-420f-b570-23af8039da92.png)
+![image](https://github.com/user-attachments/assets/281fc9fc-f25e-4b83-abbe-135416617f20)
 
 ### Main settings panel
 
-![image](https://user-images.githubusercontent.com/38670946/187172784-56d6d2f3-73c3-454c-9409-67a17267ac44.png)
+![image](https://github.com/user-attachments/assets/8e65ea1e-3b6f-450f-a2bf-d5c6437c2f1b)
 
-The main settings panel is where you can open new files and folders, as well as edit open files and create new files. There is also text on this panel describing the current frequency, the currently open file, and information about audio recordings.
+The main settings panel is where you can open new files and folders, as well as create new files. There are also recording buttons in the bottom left corner of the panel.
 
-#### File modification
+#### Built-in visualizer
 
-In the top-left are all the file modification buttons. These allow you to do the following:
+![image](https://github.com/user-attachments/assets/115c6867-d38a-414b-abaa-5660e3cf49a1)
 
-- Open one of the [supported file types](#supported-files) using "Choose File" which opens up a file dialog allowing you to choose a file
-- Edit the file in a separate [text editor](#text-editor) window that is currently open using "Edit File"
-- Close the currently open file using "Close File"
-- Open a folder containing [supported file types](#supported-files) using "Choose Folder" which opens all of the files in osci-render
+The built-in visualizer gives you a real-time preview of what your sound would look like on an oscilloscope. It can be popped out using the Picture in picture button, paused by clicking it, and made fullscreen by either double clicking it or pressing the button. It also has a settings panel
 
-Editing files happens instantaneously and changes are immediately reflected in the visuals and audio. This means you can modify .obj files, for example, from within osci-render and change the position of vertices, or type a sentence and have it be written in real-time when editing .txt files.
+##### built-in visualizer settings
 
-When you have multiple files open, you can cycle between them using the 'j' and 'k' keys on your keyboard to move forward and backwards through the list of files. You can also press 'i' to start the playback of all the files so that they cycle automatically. You can then use 'u' and 'o' to change the speed of the playback and press 'i' again to stop playback.
+![image](https://github.com/user-attachments/assets/dd6d139d-7abd-45ba-9105-9b8ef97949c0)
 
-When you open a folder, the files will be opened in alphabetical order, so if you want to cycle through the files in a particular order, you should keep this in mind.
-
-If you close all open files, the file name will change to "No files open!" and any audio will stop.
-
-You can also create new files from within osci-render using the text box and dropdown at the bottom of the panel to type the name and choose the type of the file, and then create it using "Create File". This will add it to the files you currently have open. When you create a file like this, an appropriate demo/example file is created for the file type chosen:
-
-##### .lua example file
-
-```lua
---
--- .lua files can be used to make your own custom audio sources!
--- Lua documentation: https://www.lua.org/docs.html
---
--- All variables are saved between calls to this script.
---
--- Below is a simple example of an audio effect that makes a
--- nice visual on an oscilloscope and shows off some of the
--- functionality available.
---
--- The variable 'step' used below is incremented with every
--- call to this script, starting at 1.
---
-
--- sets 'theta' to 0 initially, or the previous value of
--- 'theta' the last time this script ran
-theta = theta or 0
-
--- updates 'theta' using 'step'
-theta = theta + math.sqrt(step) / 1000000000
-
--- 'slider_a', 'slider_b', ..., 'slider_e' are controlled by
--- the respective sliders in the .lua file settings
-left_scale = 0.3 * slider_a
-right_scale = 0.3 * slider_b
-
--- Returns audio samples that will be played back
-return {
-  -- left audio channel
-  left_scale * math.tan(theta * step),
-  -- right audio channel
-  right_scale * math.tan(theta * step + math.pi / 2)
-}
-```
-
-Draws an experimental oscillating tan function.
-
-##### .svg example file
-
-```html
-<svg><path d="M 0,0 a 75,75 0 1,0 150,0 a 75,75 0 1,0 -150,0"/></svg>
-```
-
-Draws a circle.
-
-##### .obj example file
-
-```
-v 1.000000 1.000000 -1.000000
-v 1.000000 -1.000000 -1.000000
-v 1.000000 1.000000 1.000000
-v 1.000000 -1.000000 1.000000
-v -1.000000 1.000000 -1.000000
-v -1.000000 -1.000000 -1.000000
-v -1.000000 1.000000 1.000000
-v -1.000000 -1.000000 1.000000
-f 1/1/1 5/2/1 7/3/1 3/4/1
-f 4/5/2 3/4/2 7/6/2 8/7/2
-f 8/8/3 7/9/3 5/10/3 6/11/3
-f 6/12/4 2/13/4 4/5/4 8/14/4
-f 2/13/5 1/1/5 3/4/5 4/5/5
-f 6/11/6 5/10/6 1/1/6 2/13/6
-```
-
-Draws a 3D cube.
-
-##### .txt example file
-
-```
-hello
-```
-
-Draws the text `hello`.
+The visualizer settings allows you to adjust the look and feel of the visualizer.
 
 #### Other
 
-When [recording audio](#recording-audio), the text at the bottom of the panel will change to "Recording...", and upon saving the file successfully it will change to the file location where it has been saved.
+When [recording audio](#recording-audio), the bottom of the panel will display the 2 channel waveforms, and the record icon will turn red.
 
-The current 'actual' frequency of the audio is displayed for each audio channel next to "L/R Frequency". This will potentially be very different to the [Target frequency slider](#frequency-slider) as it considers the frequency after all effects have been applied. This is calculated using a [Fourier Transform](https://en.wikipedia.org/wiki/Fourier_transform), which works by 'binning' different frequencies, so this number is an approximation of the real frequency you hear.
+### 3D settings panel
 
-The Octave slider snaps to specific values between -5 and +5. These values correspond to the number of octave shifts to be applied to the current frequency as specified in the [Target frequency slider](#frequency-slider). Increasing the audio by a single octave has the effect of doubling the target frequency, whereas decreasing the octave halves the frequency.
+![image](https://github.com/user-attachments/assets/6f4f6beb-7da9-4e4c-9064-80de2a64f17a)
 
-The Mic Volume slider controls how sensitive [microphone input](#microphone-input) affecting sliders is. If you change the range of this slider using the [Sliders](#sliders) menu item, you can also make the microphone input decrease a slider's value.
-
-### 3D .obj settings panel
-
-![image](https://user-images.githubusercontent.com/38670946/187190224-bf6baf43-1b19-4c8d-984e-1bacd0d02f81.png)
-
-The 3D .obj settings panel contains all settings relating to the rotation and focal length of 3D objects in osci-render. Every setting here can be [animated](#animation) and controlled by [MIDI](#midi-control).
+The 3D settings panel allows you to change the settings for any 3D rendering, such as .obj files or blender scenes.
 
 The focal length slider changes the [focal length](https://en.wikipedia.org/wiki/Focal_length) of the camera looking at the object. Smaller values will make the make look smaller and perspective effects will be stronger, whereas larger values increase the size of the image and make the image look 'flatter'.
 
-The three sliders for 3D rotation, "Rotate x", "Rotate y", and "Rotate z" control the three axes of rotation for the object. When the rotation speed is set to zero, this will change the rotation in that axis without any other animated movement. When the rotation speed is positive, it will rotate in the direction specified by these sliders, and a negative speed moves it in the opposite direction.
+The 3D perspective slider is TODO because I don't really understand what it does.
 
-"Rotate speed" controls how fast the object rotates according to the three sliders controlling the rotation direction. Currently, the higher the frequency of the image, the faster the object will rotate as each 'frame' is rendered more quickly. This is something that I am unsure whether should be changed so that rotation speed is consistent. It currently has the nice effect of spinning faster when the frequency is higher, but there is no way of having a consistent rotation speed. If you have any feedback on this, please let me know!
+### MIDI settings panel
 
-"Reset Rotation" sets all of the rotation axes sliders and rotation speed slider to 0 so that the 3D object is in the original default rotation.
+![image](https://github.com/user-attachments/assets/64c950c0-8c9d-479a-b653-18af54815d37)
 
-You can also control the x and y axes of rotation by moving the mouse if you select "Rotate with Mouse". This moves the x and y slider values between 0 and 1 depending on the position of your mouse within osci-render and can be a nice way of positioning the object. You can press the Esc key once you are in a position you're happy with to disable any more mouse rotation without needing to click on the checkbox again.
+The midi settings panel allows you to setup Osci-render for midi note input.
 
-#### Fixed rotation axis
+The "MIDI enabled" toggle overrides the main frequency slider with the midi notes input.
 
-Next to the three rotation axes in 3D .obj file settings, and also next to the 3D rotation sliders for the [3D perspective effect](#3d-perspective), there is the following icon:
+The "Voices" slider sets the maximum number of simultaneous notes that can be played. from 1 to 16.
 
-![fixed rotation axis](https://user-images.githubusercontent.com/38670946/187193362-63004d45-edeb-4d40-a1f7-67197b511682.svg)
+This panel also provides a standard "ADSR" interface, allowing you to set the curve for the velocity of a note, as well as a virtual keyboard.
 
-When clicking this, it will change to a red colour and the rotation in that axis will not be rotated/animated when the rotation speed is non-zero. This means that you can position the object on one axis and then spin it on another axis - rather than both axes spinning at the same time. You can think of this as setting the rotation speed on that specific axis to 0.
-
-### .lua settings panel
-
-![image](https://user-images.githubusercontent.com/38670946/187194554-8daccbb2-4d93-4493-8bc2-a0f829c96ebe.png)
-
-The sliders in this panel are used to control the [pre-defined variables](#pre-defined-variables) available to use in a [Lua live-coding script](#lua-files-lua-live-coding).
-
-Each slider corresponds to the value of a pre-defined variable with a similar name when writing a Lua program. For example, the value of "Slider a" can be accessed as `slider_a` in Lua. These can all be [animated](#animation) and controlled with [MIDI](#midi-control) as you could expect.
-
-"Reset Step Counter" resets the value of the `step` pre-defined variable back to the original value of 1. This can be useful if you are writing a Lua program that uses `step` as a way of animating through different sounds or visuals - you can 'reset' the animation using this.
+Finally, the "Audio/midi settings" button sends you back to the [Audio menu settings](#audio)
 
 ### Audio effects panel
 
