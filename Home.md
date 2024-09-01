@@ -69,7 +69,7 @@ The `math` library also provides some constants such as `math.pi` that are very 
 
 `frequency` is the value of Osci-render's main [frequency slider](#audio-effects-panel)
 
-`sample_rate` is osci-render's set output sample rate, you can see it in the [audio settings menu](#audio-settings-menu)
+`sample_rate` is osci-render's set output sample rate, you can see it in the [audio settings menu](#audio)
 
 `phase` is a variable that cycles from the value `0` to `2*pi` at the set Osci-render [main frequency](#audio-effects-panel). It is useful when using trig functions such as `math.sin()` or the [builtin shape functions](#buitlin-lua-functions)
 
@@ -232,13 +232,15 @@ end
 
 Osci-render currently doesn't have a dedicated settings menu. Instead, the menu bar provides any settings that you are unlikely to need to use whilst performing or synthesising music. The menu bar is located at the top of the main application after opening a project:
 
-![menu bar](https://user-images.githubusercontent.com/38670946/187045332-cbcf89f2-e88c-4d36-954e-9ca66d055d63.png)
+![menu bar](https://github.com/user-attachments/assets/0db8a1a6-f289-4852-8b49-8e4bc523f190)
 
 ### File
 
-![image](https://user-images.githubusercontent.com/38670946/187045365-d4827c2a-6dbb-46b5-a5b7-77f0a24f7139.png)
+![image](https://github.com/user-attachments/assets/5594d61a-50f5-44e4-8022-c94b5646386d)
 
-The File menu shows all project-related actions. This includes a list of recent projects, actions to open a project, and also save the current project.
+The File menu shows all project-related actions. This includes actions to open a project, save the current project, and create new projects.
+
+All projects managed through this menu come in the form of `.osci` files and are different from the [rendered file types](#supported-files) osci-render supports
 
 In addition to using the menu, you can also use the following keyboard shortcuts:
 
@@ -248,33 +250,17 @@ In addition to using the menu, you can also use the following keyboard shortcuts
 
 ### Audio
 
-![image](https://user-images.githubusercontent.com/38670946/187045478-a3599222-d692-4aaa-b271-4cddbaf0e192.png)
+The Audio menu only contains a "Settings" option that opens the Audio/MIDI settings menu
 
-Audio settings contain options to change the audio device you are outputting to, as well as recording the current audio being synthesised to a .wav file.
+![image](https://github.com/user-attachments/assets/1e04ffeb-4e1b-4763-bd10-3aaafa87fbdb)
 
-#### Changing audio device
-
-You should see a list of different audio devices, as well as the sample rate and number of channels available for each device. The audio devices named "default" are all using Java's sound engine, which has the best-supported audio across different operating systems, however, this has the caveat of not being able to choose a different sound output to your operating system's default. To mitigate this, on Windows and Linux (unfortunately not macOS) you also have access to the rest of the audio devices on your machine.
-
-#### Using audio devices with many audio channels
-
-Osci-render supports multi-channel output at a basic level. If osci-render detects that you have an audio interface with more than 2 outputs, it will allow you to choose these as an option in the [list of audio devices](#changing-audio-device). You can then control the value of all additional channels using the "Brightness" slider. This will be an inaudible signal and only makes sense if you are using a DC-coupled audio interface since it's a static signal. This is named "Brightness" as it's currently only a static signal for use with CRT displays that have a Z channel for the intensity of the electron beam.
+Here, you can set audio playback and recording devices, audio driver, Osci-render sample rate, buffer size and active midi inputs.
 
 #### Recording audio
 
-Osci-render supports high-quality lossless recordings of the audio being synthesised as a .wav file. You can either click "Record" or use the keyboard shortcut Ctrl/Cmd + R to start recording. When recording starts, this menu item will change to say "Stop recording" and when you press it or use Ctrl/Cmd + R again, it will stop recording and ask for you to provide a file name and location to save the .wav file. If no location is provided, osci-render will save it in the folder that it is being run from, to make sure that the recording isn't lost. When a file is saved, the location it has been saved to is detailed at the bottom of the [Main settings panel](#main-settings-panel).
+Osci-render supports high-quality lossless recordings of the audio being synthesised as a .wav file. You can either click "Record", in the [main settings panel](#main-settings-panel) or use the keyboard shortcut Ctrl/Cmd + R to start recording. When recording starts, this menu item will change to say "Stop recording" and when you press it or use Ctrl/Cmd + R again, it will stop recording and prompt you for a file name and location to save the .wav file. If no location is provided, osci-render will save it in the folder that it is being run from, to make sure that the recording isn't lost. When a file is saved, the location it has been saved to is detailed at the bottom of the [Main settings panel](#main-settings-panel).
 
-You can also create a recording for a fixed length of time using the "Timed recording?" checkbox and then configure how long you want the recording to be using the "Record length" text box. This will automatically stop recording after the time has elapsed, prompting you for a location to save the recording immediately after the recording has finished.
-
-If you want to record the audio with a different bit depth or format, you can also change the "Recording audio sample" from the dropdown. The following audio sample formats are available:
-
-- Unsigned 8-bit integer
-- Signed 8-bit integer
-- Signed 16-bit integer (default)
-- Signed 24-bit integer
-- Signed 32-bit integer
-
-You should not notice any significant difference in audio or visual quality, especially past 16-bit. For reference, Java's sound engine (the default for osci-render) will play audio to your audio device using 16-bit signed integer audio samples.
+You can also create a recording for a fixed length of time using the "Timed recording" checkbox and then configure how long you want the recording to be using the "Record length" text box. This will automatically stop recording after the time has elapsed, prompting you for a location to save the recording immediately after the recording has finished.
 
 ### MIDI
 
