@@ -248,6 +248,12 @@ In addition to using the menu, you can also use the following keyboard shortcuts
 - Save Project - Ctrl/Cmd + S
 - Save Project As - Ctrl/Cmd + Shift + S
 
+### View
+
+![image](https://github.com/user-attachments/assets/392c16c3-f56d-4282-ac16-b273432a5efd)
+
+The view menu allows you to use the Legacy [built-in software oscilloscope](#built-in-visualizer). The new one has more options and is more true to an actual analog scope, but if you want to use the old one, the option is there.
+
 ### Audio
 
 The Audio menu only contains a "Settings" option that opens the Audio/MIDI settings menu
@@ -262,69 +268,7 @@ Osci-render supports high-quality lossless recordings of the audio being synthes
 
 You can also create a recording for a fixed length of time using the "Timed recording" checkbox and then configure how long you want the recording to be using the "Record length" text box. This will automatically stop recording after the time has elapsed, prompting you for a location to save the recording immediately after the recording has finished.
 
-### MIDI
 
-![image](https://user-images.githubusercontent.com/38670946/187069110-76ad2971-8f00-4568-bd4b-692d22975fef.png)
-
-The MIDI settings have a few actions to reset MIDI, and configure the MIDI channel being primarily used for visuals. Read [MIDI Control](#midi-control) for much more information on controlling sliders
-
-"Reset MIDI Mappings" unbinds any sliders that are currently bound to a MIDI CC channel. This can also be triggered with the keyboard shortcut Ctrl/Cmd + M.
-
-"Stop MIDI Notes" is used to stop all notes that osci-render thinks are being held down. This can happen if the MIDI signals being received are malformed and don't have a 'stop note' or 'release key' message. This should be very uncommon and shouldn't need to be used.
-
-"Reset MIDI" resets osci-render to the state before any MIDI notes are played. This might be needed if you accidentally play a MIDI note and want to go back to the default behaviour when you start osci-render of constantly playing a note.
-
-"Deadzone" increases the area on a slider that snaps to 0 when controlling it with a MIDI CC device. This is needed as MIDI CC messages only have 128 different values, which is not much granularity at all. This might mean there is no position on a MIDI CC slider that has a value of 0. To mitigate against this, the deadzone snaps to 0 when a MIDI CC value is close to the zero point and increasing the deadzone means that it snaps when further away from the zero point.
-
-"Main MIDI Channel" chooses the main MIDI channel used for osci-render's visuals. Osci-render only renders the image you have open at one frequency at a time - so you cannot play chords with a single image. Therefore, this selects which channel should be used to create this image. All other channels are then simple sine waves. For more explanation of this, look at the [MIDI Control](#midi-control) section.
-
-The "Note Attack" and "Note Decay" are fairly standard options for controlling the sound of the MIDI note. They change the time it takes for a note played to reach full volume, and the time it takes after the note stops for it to be silent respectively. Attack and decay values of 0 will result in harsh notes that instantly start and stop playing.
-
-### View
-
-![image](https://user-images.githubusercontent.com/38670946/187070273-e5089961-8110-49eb-8ecf-9f9dcbfcd6ae.png)
-
-The View settings control various aspects of how the image looks and how it is rendered on a CRT display. They are more concerned with video rather than audio (though of course, they are one and the same).
-
-"Flip X Direction" and "Flip Y Direction" mirror the image in either the X or Y axis, which can be useful if your CRT display or software has flipped axes.
-
-#### Hiding hidden meshes and GPU rendering
-
-"Hide Hidden Meshes" is a more experimental setting that hides any edges of a 3D object that should be hidden by the mesh of the object - treating it as a solid object that light cannot pass through. This gives the impression of the object looking more 'real'. This setting is heavily inspired by [VAMP](https://github.com/zippy731/vamp) by [Chris Allen](https://github.com/zippy731) who developed a similar plugin for [Blender](https://www.blender.org/) for use with [OsciStudio](https://oscilloscopemusic.com/oscistudio.php). This requires a fairly expensive calculation to determine whether each point on a mesh is visible to the camera and this runs in real time. Because of this, don't expect very complicated meshes to render at high framerates when this is enabled.
-
-Below shows an example of the substantial increase in image quality when this is enabled when rendered at the same frequency.
-
-![Hide Hidden Meshes](https://user-images.githubusercontent.com/38670946/187071388-817ba4fd-7b12-40e8-98ab-b3121f69b544.gif)
-
-This isn't possible at all on complicated objects unless you are using GPU rendering. Enabling "Render using GPU" utilises the graphics card on your machine to do all the expensive calculations. Rotations of complex 3D objects and projections of each vertex into 2D can all be accelerated with the GPU, as well as the previously mentioned "Hide Hidden Meshes" feature. With the example video above, I get around 4 frames per second when trying to hide hidden edges without using the GPU. This is compared with an uncapped framerate when using GPU rendering!
-
-GPU rendering is disabled by default due to incompatibility with some machines. It uses OpenCL which is already installed on Windows, meaning there shouldn't be any setup required to use it. On macOS and Linux, you might need to first install OpenCL for this to have any effect. On Linux, if you are using Intel(R) integrated graphics, you should be able to install [Intel(R) Graphics Compute Runtime](https://github.com/intel/compute-runtime/blob/master/opencl/doc/DISTRIBUTIONS.md) to get this working. If anyone using macOS could provide insight into whether this works, please make an issue or email me at [james@ball.sh](mailto:james@ball.sh).
-
-### Sliders
-
-![image](https://user-images.githubusercontent.com/38670946/187075658-de332e49-ae3d-484a-a128-e4a421b063f4.png)
-
-The Sliders menu allows you to change the minimum and maximum values that any slider in the interface can have. You can choose a slider to modify by using the dropdown, and then change the minimum and maximum values using the "Min" and "Max" text boxes.
-
-Sliders mapped to MIDI CC channels will use the new range, and any [animations](#animation) will now animate between the new min and max values set. This is the easiest way of making an animation only oscillate between a smaller range of values than the default.
-
-### Window
-
-![image](https://user-images.githubusercontent.com/38670946/187076259-35691948-739e-41cd-87db-821e90b20162.png)
-
-The Window menu currently only has an option to open the Software Oscilloscope.
-
-#### Software Oscilloscope
-
-The Software Oscilloscope, aptly named 'sosci' is the best way to use osci-render if you don't have a real analogue oscilloscope. It uses a modified version of the amazing [woscope](https://github.com/m1el/woscope) library by [m1el](https://github.com/m1el).
-
-**NOTE: The software oscilloscope doesn't (currently) work on Safari. Please use Firefox or Chrome!**
-
-![Software Oscilloscope](https://user-images.githubusercontent.com/38670946/187076731-a0ce3af2-4860-436f-a458-8cc334ca8fc9.gif)
-
-Clicking on "Open Software Oscilloscope" will open [james.ball.sh/oscilloscope](https://james.ball.sh/oscilloscope) in your default browser. If no audio is playing back or osci-render hasn't connected, you'll see a green dot in the centre of the display. As soon as you open osci-render with this webpage open and can hear audio, you'll see the image generated by the software oscilloscope.
-
-Using the two sliders at the top-left, you can configure the intensity/brightness of the beam using the intensity slider, as well as the hue of the lines drawn.
 
 ## Main interface
 
