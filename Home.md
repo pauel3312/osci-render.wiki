@@ -4,7 +4,7 @@
 
 # Osci-render User Documentation
 
-WARNING: THIS IS OUTDATED AND FOR THE LEGACY VERSION OF OSCI-RENDER, NOT OSCI-RENDER 2.0.
+WARNING: THIS IS HEAVILY WIP
 
 The goal of this documentation is to describe all aspects of osci-render in detail. If you read this and still have questions that you think should be answered in the documentation, please [raise an issue](https://github.com/jameshball/osci-render/issues/new) and let me know.
 
@@ -12,51 +12,14 @@ The goal of this documentation is to describe all aspects of osci-render in deta
 
 todo
 
-## Project select screen
-
-The project select screen is the first thing you'll see when you open osci-render. It's your hub for starting or re-opening projects and for learning about new features in osci-render.
-
-![image](https://user-images.githubusercontent.com/38670946/186842273-1bc27835-e1b2-404c-898d-b8e53635bc2d.png)
-
-Here, you can open any recent projects, look at the changelog for the latest versions, and open log folders for debugging any errors.
-
-The most common thing you'll be doing here is opening a previous project, or starting a new one with the "Start new project" button.
-
-### Changelog
-
-The changelog mirrors the same changelog linked in GitHub releases. It should be an extensive view of any new changes added in recent versions of osci-render. Older versions are not documented here.
-
-Any contributors to specific versions are mentioned, as well as anybody that suggested the feature or raised the issue :)
-
-### Recent files
-
-Any project that you open in osci-render is saved to a list of recent files that will appear here every time you open osci-render. Clicking on any item in the list will open it in osci-render. Items in the list are ordered by how recently they were opened, so if you open a project at the bottom, it will move to the top the next time you look at the recent files.
-
-### Starting muted
-
-The audio from osci-render is very loud on start-up! This is a 'feature' in the sense that the image should ideally be as large as possible when displayed, so we need the volume of the audio to be loud so that it takes up more space.
-
-To mitigate against this, you can start osci-render muted by checking "Start muted" underneath the "Start new project" button. This setting is remembered for when you next open osci-render.
-
-This will have the effect of setting the volume slider in the Effects panel to 0 so that there is no audio. You can then start playing audio by changing the slider value to something above 0. The default volume value is 3 which should create an image that takes up the entire size of the oscilloscope display.
-
-### Error log files
-
-Unfortunately, osci-render is still in very active development and will run into errors! To help fix any bugs or errors, the log files are incredibly useful for me to understand what problems are occurring and isolate the issue to a particular part of the program.
-
-Any error whilst running is saved to these log files, as well as more minor logs to give me extra information whilst debugging.
-
-To open the folder containing error logs, click the "Open log folder" button. This shows you every log created for every time you've run osci-render. There might be a lot in here, and it's fine to delete these if they are taking up space. There is a maximum size of 1MiB for any individual log file, but this is unlikely to ever be reached and most log files are less than 1KiB in size.
-
-When creating an issue for osci-render, always provide a log file to help solve the problem! Please check the log files beforehand if there is any information about your username, machine name, or directory structure that you'd like to keep private.
-
 ## Supported files
 
-Osci-render supports the following file types: `.obj`, `.txt`, `.svg`, and `.lua`. The default file that opens when you start a new project is a default 3D cube .obj file.
+Osci-render supports the following file types: `.obj`, `.txt`, `.svg`, `.lua`, `.gpla`, `.gif`, `.png`, `.jpg`, `.jpeg`, `.aiff`, and `.flac`. The default file that opens when you start a new project is a default 3D cube .obj file.
 
 You can open a file using the "Choose File" button in the [Main settings panel](#main-settings-panel).
+You can switch between files using the arrows around the file name.
 
-Any file type can be edited when it's opened using the "Edit file" button. This opens a [text editor window](#text-editor) that allows you to change anything about the file. This could include changing the position of a cube's corner or changing the text displayed.
+`.obj`, `.txt`, `.svg`, and `.lua` files can be edited when they are opened. They are also the only files that can be directly created in Osci-Render using the "Create file" button. In order to edit these files, you need to open the [file editor panel](#file-editor-panel) that allows you to change anything about the file. This could include changing the position of a cube's corner or changing the text displayed.
 
 ### .obj files
 
@@ -68,11 +31,9 @@ There is a great list of example .obj files available here: https://people.sc.fs
 
 ### .txt files
 
-.txt files are the simplest file type. Any text in the file is rendered to the display in the default sans-serif font of your operating system. To change the font being used, as well as the font style (Plain, Bold, or Italic), you can select the different options under [View](#view) in the [menu bar](#menu-bar) and then "Text File Font" and "Text File Font Style".
+.txt files are the simplest file type. Any text in the file is rendered to the display in the default sans-serif font of your operating system. To change the font being used, as well as the font style (Plain, Bold, or Italic), you can select the different options in the [text settings panel](#Text-settings-panel).
 
 .txt files are also the most 'sensible' [file to edit](#file-modification) in osci-render since any changes made are immediately reflected as text.
-
-To customize the size of some lines of text, you can write `$text_size=` followed by a number at the start of the line to change the text size for that line. e.g. `$text_size=50` will make the text size 50 for that line. The default text size is 100. If for some reason you still want to write `$text_size=`, you can escape it with a backslash. e.g. `\$text_size=50`. This slightly changes the syntax for writing a backslash, as you now need to write `\\` instead of `\`.
 
 ### .svg files
 
@@ -84,7 +45,7 @@ A great list of example .svg files is available here: https://dev.w3.org/SVG/too
 
 .lua files in osci-render are used to generate raw audio samples using the [Lua programming language](https://www.lua.org/). These work differently from the other files since they are a 'micro-program' within osci-render and have a state that you can completely configure yourself.
 
-When you create a .lua file using the [Create File](#file-modification) button, and then edit the file using [Edit File](#file-modification), you will see an example script that renders a mini version of osci-render within osci-render. It is well commented and explains in detail how you could write a similar program in Lua.
+When you create a .lua file using the [Create File](#file-modification) button, and then edit the file using the [file editor panel](#file-editor-panel) , you will see an example script that renders a spiral folding and unfolding. It is well commented and explains in detail how you could write a similar program in Lua.
 
 The return type of a Lua program is an array of two values. These correspond to the left and right audio channels of a single audio sample, or the x and y coordinates of a single dot drawn to the screen. These values should fall in the range of -1 to +1, with `{ -1, -1 }` being the left-most, bottom-most point, `{ 0, 0 }` being the centre of the display, and `{ 1, 1 }` being the right-most, top-most point.
 
@@ -104,7 +65,15 @@ Here, we are using the `math.sin` and `math.cos` functions provided by Lua and d
 
 The `math` library also provides some constants such as `math.pi` that are very useful when dealing with rotation.
 
-`slider_a`, `slider_b`, `slider_c`, `slider_d`, and `slider_e` are other pre-defined variables that all correspond to the value of the corresponding sliders in the [.lua file settings](#lua-settings-panel). When you change the value of a slider, or the slider's value is being animated by one of the animation effects, you'll see the value of this change.
+`step` is now outdated with the new addition of `frequency`, `sample_rate`, and `phase`, which simplify the process of getting actual notes.
+
+`frequency` is the value of Osci-render's main [frequency slider](#audio-effects-panel)
+
+`sample_rate` is osci-render's set output sample rate, you can see it in the [audio settings menu](#audio-settings-menu)
+
+`phase` is a variable that cycles from the value `0` to `2*pi` at the set Osci-render [main frequency](#audio-effects-panel). It is useful when using trig functions such as `math.sin()` or the [builtin shape functions](#buitlin-lua-functions)
+
+`slider_a`, `slider_b`, `slider_c`, `slider_d`, and `slider_e` are other pre-defined variables that all correspond to the value of the corresponding sliders in the [.lua sliders panel](#lua-sliders-panel). When you change the value of a slider, or the slider's value is being animated by one of the animation effects, you'll see the value of this change.
 
 You can use the `slider_X` variables to control various aspects of the program, such as the ratio between frequencies in a Lissajous pattern, or the speed at which something oscillates.
 
