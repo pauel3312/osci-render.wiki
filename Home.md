@@ -306,7 +306,9 @@ The 3D settings panel allows you to change the settings for any 3D rendering, su
 
 The focal length slider changes the [focal length](https://en.wikipedia.org/wiki/Focal_length) of the camera looking at the object. Smaller values will make the make look smaller and perspective effects will be stronger, whereas larger values increase the size of the image and make the image look 'flatter'.
 
-The 3D perspective slider is TODO because I don't really understand what it does.
+3D perspective treats the image as a 3D object. It acts as if the image is projected onto a flat face and then that face is rotated around in 3D.
+
+When the 3D perspective slider is at 0, no effect is applied. Between 0 and 1, the effect is partially applied, and at 1 it is fully enabled. You can get some very interesting effects when it's between 0 and 1 as it is halfway between being a 3D object and being a 2D image.
 
 ### MIDI settings panel
 
