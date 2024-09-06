@@ -424,7 +424,7 @@ This means that the only difference between trace max and trace min is the direc
 
 Bulge description is TODO bc I don't understand it very well
 
-![Bulge](https://github.com/user-attachments/assets/1cff0055-a54c-4219-bb55-e54f4184d84f)
+![Bulge](https://github.com/user-attachments/assets/8ebcbc62-d16a-4111-9e02-a7f3dba6e56d)
 
 ## Text editor
 
