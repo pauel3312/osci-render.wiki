@@ -326,15 +326,23 @@ Finally, the "Audio/midi settings" button sends you back to the [Audio menu sett
 
 ### Audio effects panel
 
-![audio effects](https://user-images.githubusercontent.com/38670946/188266431-670d0ca9-b652-4fb1-b4fe-0e0936b11b3c.png)
+![image](https://github.com/user-attachments/assets/fd01aae8-cddf-4234-b6d6-007f7eeddd18)
 
 The audio effects are one of the most important parts of osci-render. Here, you can make any transformations to the image and audio that you're rendering from the files you've opened.
 
 This covers each in detail, along with a GIF of every effect so you can see the visual effect.
 
-All effects have been designed in a way such that a value of 0 means that the effect is completely disabled and will not change the visuals or audio, whereas higher values apply the effect more.
+All effects have been designed in a way such that a value of 0 means that the effect is completely disabled and will not change the visuals or audio, whereas higher values apply the effect more. You can toggle each effect with the toggle on the left.
+
+Effects are applied in order, from highest to lowest visually. They can be rearranged by dragging them from the 6 dots icon on the left.
 
 Every single effect can be [animated](#animation).
+
+### Frequency slider
+
+![image](https://user-images.githubusercontent.com/38670946/187370762-dcc38857-2cf9-4f1d-af17-ef1c18535aec.png)
+
+The frequency slider controls how quickly the image is drawn, which in turn controls the frequency of the audio. A target frequency of 400Hz, for example, would draw the image 400 times per second, and the loudest real frequency is usually some multiple of 400Hz. This is named "Target frequency" as it is not necessarily the actual frequency you will hear. Any audio effects applied will have an impact on the current frequency, meaning the L/R frequencies in the [Main settings panel](#main-settings-panel) could be vastly different to the frequency specified on this slider.
 
 #### Vector cancelling
 
@@ -374,97 +382,33 @@ Smoothing uses a window average over some of the last audio samples to 'smoothen
 
 You can clearly hear the effect this has on the audio, reducing any 'buzzing' or other unwanted artifacts of rapid changes in frequency.
 
-#### Vertical shift
+#### Distort (X/Y/Z)
 
-For every other audio sample or point drawn, the vertical shift applies a displacement to the image either in the positive or negative y direction. This means in the first sample drawn, it might increase the y position, and in the next sample, it will decrease the y position. This gives the effect of making horizontal lines 'thicker'.
+For every other audio sample or point drawn, the distort applies a displacement to the image either in the positive or negative direction. This means in the first sample drawn, it might increase the position, and in the next sample, it will decrease the position. This gives the effect of making lines along defined axes 'thicker'.
 
-![vertical shift](https://user-images.githubusercontent.com/38670946/188268402-02064d3b-944e-45e2-b98c-54f013e4bf3a.gif)
+![Y Distort](https://user-images.githubusercontent.com/38670946/188268402-02064d3b-944e-45e2-b98c-54f013e4bf3a.gif)
 
 This is another effect that can vary how it looks a lot depending on what kind of display you use since it takes advantage of very high-frequency audio to change how the image looks, without changing the audio much at all.
 
-#### Horizontal shift
+![X Distort](https://user-images.githubusercontent.com/38670946/188268790-8f41a3d6-cee3-4073-9895-e3345c68b49a.gif)
 
-Very similar to the [vertical shift](#vertical-shift) effect, except now the displacement is in the x-axis. This creates very similar visuals to the vertical shift, but now the vertical lines look thicker.
+#### Translation (X/Y/Z)
 
-![horizontal shift](https://user-images.githubusercontent.com/38670946/188268790-8f41a3d6-cee3-4073-9895-e3345c68b49a.gif)
+The translation effect moves the image around the screen according to the values of the translation x, y and z textboxes. The x textbox controls the horizontal position of the image, the y textbox controls the vertical position, and the z textbox controls depth.
 
-#### Translation
-
-The translation effect moves the image around the screen according to the values of the translation x and y textboxes. The x textbox controls the horizontal position of the image, and the y textbox controls the vertical position.
-
-As well as changing the value in the textbox, you can also move the object more intuitively using your mouse by selecting the "Translate with Mouse" checkbox. Whilst this is checked, moving your mouse will move the image on the screen. Press Esc to disable the checkbox and leave the image in the position of your mouse.
-
-To reset the translation back to the origin without having to accurately position your mouse or change the value of the textboxes, just click "Reset Translation".
-
-Translation scale changes how sensitive the image is to translation. It is most useful for when you want to make fine adjustments to the translation using your mouse, or want to significantly increase the translation.
+For 3D objects translation, the effect will always be applied after perspective, meaning the image will be distorted.
 
 ![translation](https://user-images.githubusercontent.com/38670946/188279846-92b0d324-c826-42a0-9c38-9b8126575fc6.gif)
 
-You can also choose to translate the image in an ellipse, using the x and y translation values to control the size and shape of the ellipse. The translation speed slider can be used to control how quickly it moves in the elliptical path.
-
 This effect has almost no effect on the audio and is mainly a visual effect. You might hear the effects of applying translation in an ellipse if you have an extremely high translation speed.
 
-#### Volume
+#### Rotate (X/Y/Z)
 
-There are two volume sliders in osci-render. The first, "Master volume", is self-explanatory and controls the volume of the whole program. This is set to 0 by default if in the [project select screen](#project-select-screen) you tick the checkbox for "Start muted", and otherwise has a default value of 3.
-
-The second volume slider modifies the sine waves of the non-main audio channels when playing back [midi](#midi-control). This is used to control how much of these sine waves you want to see and hear, as they will distort the image.
-
-#### 2D Rotate
-
-2D Rotate speed controls how quickly the image rotates. When the value is at 0, no rotation is applied. At values larger than 0 it rotates anti-clockwise, and at values less than 0 it rotates clockwise.
+Rotate controls how the displayed object is rotated. When the value is at 0, no rotation is applied. At values larger than 0 it rotates anti-clockwise, and at values less than 0 it rotates clockwise, along each of the axes.
 
 ![rotate](https://user-images.githubusercontent.com/38670946/188279928-584835da-18aa-41b5-9154-21bd4b11c2e9.gif)
 
-You can hear a 'rotation' or panning audio effect when this is active and can clearly hear how quickly it is rotating.
-
-#### 3D Perspective
-
-3D perspective treats the image as a 3D object. It acts as if the image is projected onto a flat face and then that face is rotated around in 3D.
-
-When the 3D perspective slider is at 0, no effect is applied. Between 0 and 1, the effect is partially applied, and at 1 it is fully enabled. You can get some very interesting effects when it's between 0 and 1 as it is halfway between being a 3D object and being a 2D image.
-
-The 3D Distance slider controls how far away from the camera the 3D object is. If you increase the value, it will have the effect of making the image smaller. Since this is perspective projected from 3D coordinates into 2D, perspective distortion will appear. This also controls the value of the `z` pre-defined variable when modifying the depth function.
-
-The 3D rotation controls mirror those in the [3D .obj settings panel](#3d-obj-settings-panel), including the [fixed rotation axis](#fixed-rotation-axis) icons to the right of the rotation axis sliders.
-
-"Reset 3D Rotation" behaves as you would expect and resets all the rotation sliders back to 0.
-
-Using [Lua live-coding](#lua-files-lua-live-coding), you can also modify the function that controls the 3D position of every point drawn to the screen. This could allow you to change the depth of the image in a sine wave based on the x position of the point being drawn, or even create a sphere that has the image as a texture wrapped around it.
-
-When clicking "Modify Depth Function", a [text editor](#text-editor) will appear allowing you to edit the Lua. There are three pre-defined variables: `x`, `y`, and `z`, corresponding to the initial x position, y position, and z position (depth) of the image. The most simple script, `return { x, y, z }` will apply no effect and return the same position and depth as default.
-
-![3D perspective](https://user-images.githubusercontent.com/38670946/188280383-7ad24124-c9d9-435f-ab52-c8413acacdd3.gif)
-
-Some example depth functions in Lua:
-
-```lua
--- Vary the depth of the image based on the x position
-
-return {
-  -- x-position
-  x,
-  -- y-position
-  y,
-  -- z-position
-  z + 0.1 * math.sin(10 * x),
-}
-```
-
-```lua
-y = 0.4 * y
-
--- Equirectangular projection to wrap the image onto a sphere
-
-return {
-  -- x-position
-  math.sin(math.pi * x) * math.cos(math.pi * y),
-  -- y-position
-  math.sin(math.pi * -y),
-  -- z-position
-  z + math.cos(math.pi * x) * math.cos(math.pi * y),
-}
-```
+You will be able to hear a 'rotation' or panning audio effect if you [animate](#animation) the slider and can clearly hear how quickly it is rotating.
 
 #### Trace max and trace min
 
@@ -476,11 +420,11 @@ This means that the only difference between trace max and trace min is the direc
 
 ![trace min](https://user-images.githubusercontent.com/38670946/188280789-68210635-4d0e-487e-951e-e8ffb030f8c4.gif)
 
-### Frequency slider
+#### Bulge
 
-![image](https://user-images.githubusercontent.com/38670946/187370762-dcc38857-2cf9-4f1d-af17-ef1c18535aec.png)
+Bulge description is TODO bc I don't understand it very well
 
-The frequency slider controls how quickly the image is drawn, which in turn controls the frequency of the audio. A target frequency of 400Hz, for example, would draw the image 400 times per second, and the loudest real frequency is usually some multiple of 400Hz. This is named "Target frequency" as it is not necessarily the actual frequency you will hear. Any audio effects applied will have an impact on the current frequency, meaning the L/R frequencies in the [Main settings panel](#main-settings-panel) could be vastly different to the frequency specified on this slider.
+![Bulge](https://github.com/user-attachments/assets/1cff0055-a54c-4219-bb55-e54f4184d84f)
 
 ## Text editor
 
